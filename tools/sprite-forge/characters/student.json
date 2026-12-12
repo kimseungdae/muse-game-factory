@@ -1,0 +1,139 @@
+{
+ "description": "오리지널 교복 학생. 스타일 레퍼런스는 던전앤파이터 인게임 도트 캐릭터의 비율/외곽선/명암/무기 과장만 참고하고 캐릭터 자체는 복사하지 않는다.",
+ "details": {
+  "blade_ridge": true,
+  "blush": true,
+  "brow": true,
+  "buttons": true,
+  "eye": true,
+  "grip_wrap": true,
+  "hair_strands": true,
+  "lapel": true,
+  "mouth": true,
+  "pack_buckle": true,
+  "pack_strap": true,
+  "pocket": true,
+  "sleeve_cuff": true,
+  "tie_stripe": true,
+  "trouser_crease": true
+ },
+ "internal_boundary_pairs": [
+  [
+   "hair",
+   "skin"
+  ],
+  [
+   "blazer",
+   "shirt"
+  ],
+  [
+   "pack",
+   "pack_flap"
+  ],
+  [
+   "trouser",
+   "shoe"
+  ],
+  [
+   "blazer",
+   "trouser"
+  ]
+ ],
+ "light_dir": [
+  -0.7,
+  -0.7
+ ],
+ "materials": {
+  "blade": {
+   "light": "#ffffff",
+   "base": "#cfe8ff",
+   "dark": "#7fb2dd"
+  },
+  "blazer": {
+   "light": "#5b7fd4",
+   "base": "#2f4a8f",
+   "dark": "#1a2a52"
+  },
+  "grip": {
+   "base": "#5e3f24",
+   "dark": "#3c2814",
+   "light": "#8a5f38"
+  },
+  "guard": {
+   "base": "#d9a441",
+   "dark": "#9c6f24",
+   "light": "#ffd34d"
+  },
+  "hair": {
+   "light": "#5a5480",
+   "base": "#2e2a4a",
+   "dark": "#17142a"
+  },
+  "pack": {
+   "light": "#d99a55",
+   "base": "#a96a32",
+   "dark": "#6e421c"
+  },
+  "pack_flap": {
+   "base": "#a9743f",
+   "dark": "#744a26",
+   "light": "#cf9a5e"
+  },
+  "shirt": {
+   "base": "#e8eaf0",
+   "dark": "#b9bfcc",
+   "light": "#ffffff"
+  },
+  "shoe": {
+   "base": "#2c2c34",
+   "dark": "#17171c",
+   "light": "#4a4a56"
+  },
+  "skin": {
+   "base": "#f0c096",
+   "dark": "#d19468",
+   "light": "#ffd9b0"
+  },
+  "tie": {
+   "light": "#ff7a5c",
+   "base": "#e03428",
+   "dark": "#96200f"
+  },
+  "trouser": {
+   "base": "#646b7a",
+   "dark": "#424854",
+   "light": "#8b93a3"
+  }
+ },
+ "max_colors": 24,
+ "name": "student",
+ "outline": "#14161f",
+ "outline_mode": "silhouette",
+ "style_reference": {
+  "name": "DNF-inspired (style only, original character)",
+  "view": "2.5D belt-scroll side/diagonal, facing right",
+  "proportions": {
+   "total_heads": 2.8,
+   "head_height_ratio_of_total": 0.36,
+   "head_width_px_at_canvas": 36,
+   "torso_height_ratio": 0.3,
+   "leg_height_ratio": 0.34,
+   "limb_thickness": "short and thick: upper arm 14px, thigh 17px at 160x128 canvas",
+   "weapon_length_ratio_of_height": 0.55,
+   "weapon_width_px": 9
+  },
+  "outline_px": 2,
+  "shading_tones_per_material": 3,
+  "light_dir": "upper-left/front",
+  "color_contrast": "high saturation, dark outline, bright accent (tie/blade/guard)"
+ },
+ "style": {
+  "head_scale": 1.22,
+  "limb_width_scale": 1.22,
+  "torso_width_scale": 1.08,
+  "weapon_length_scale": 1.16,
+  "weapon_width_scale": 1.7,
+  "pack_scale": 0.88
+ },
+ "outline_width": 2
+}

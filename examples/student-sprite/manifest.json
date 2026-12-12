@@ -61,5 +61,11 @@
   "status": "SHAPE DONE, GENERATION BLOCKED — 사람 결정 대기"
  },
  "spec": "spec.json",
- "status": "GENERATED round5 shape — 생성 변환 BLOCKED, 사람 결정 대기"
+ "status": "GENERATED round6 sprite-forge — 사람 GIF 승인 대기",
+ "round6": {
+  "method": "own sprite-forge rule renderer (tools/sprite-forge) on round5 shape; DNF-inspired proportions (style only, original character)",
+  "checks": "round6/reports/checks-round6.json",
+  "checks_summary": "pass 13 / warn 0 / fail 0 / not_run 1",
+  "status": "PENDING_HUMAN_APPROVAL"
+ }
 }

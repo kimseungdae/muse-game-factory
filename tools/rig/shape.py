@@ -91,7 +91,13 @@ def _ellipse_rot(canvas, center, rx, ry, angle_deg, color):
                                  round(center[1] - size / 2)))
 
 
-def render_shape(pose: dict, camera: dict = CAMERA) -> Image.Image:
+DEFAULT_STYLE = {"head_scale": 1.0, "limb_width_scale": 1.0,
+                 "torso_width_scale": 1.0, "weapon_length_scale": 1.0,
+                 "weapon_width_scale": 1.0, "pack_scale": 1.0}
+
+
+def render_shape(pose: dict, camera: dict = CAMERA, style: dict = None) -> Image.Image:
+    st = {**DEFAULT_STYLE, **(style or {})}
     """뼈대 포즈 하나를 쉐이프 캐릭터로 렌더 (SS 해상도 RGBA)."""
     pj = {k: (v[0] * SS, v[1] * SS, v[2])
           for k, v in rig3d.project_joints(rig3d.joints3d(pose), camera).items()}
@@ -107,18 +113,18 @@ def render_shape(pose: dict, camera: dict = CAMERA) -> Image.Image:
 
     def arm(side):
         _capsule(d, pj[f"shoulder_{side}"], pj[f"elbow_{side}"],
-                 11 * S, 9 * S, col("blazer", side))
+                 11 * st["limb_width_scale"] * S, 9 * st["limb_width_scale"] * S, col("blazer", side))
         _capsule(d, pj[f"elbow_{side}"], pj[f"wrist_{side}"],
-                 9 * S, 7 * S, col("blazer", side))
+                 9 * st["limb_width_scale"] * S, 7 * st["limb_width_scale"] * S, col("blazer", side))
         wx, wy = pj[f"wrist_{side}"][:2]
-        r = 4.2 * S
+        r = 4.2 * st["limb_width_scale"] * S
         d.ellipse([wx - r, wy - r, wx + r, wy + r], fill=col("skin", side) + (255,))
 
     def leg(side):
         _capsule(d, pj[f"hip_{side}"], pj[f"knee_{side}"],
-                 13 * S, 10 * S, col("trouser", side))
+                 13 * st["limb_width_scale"] * S, 10 * st["limb_width_scale"] * S, col("trouser", side))
         _capsule(d, pj[f"knee_{side}"], pj[f"foot_{side}"],
-                 10 * S, 7.5 * S, col("trouser", side))
+                 10 * st["limb_width_scale"] * S, 7.5 * st["limb_width_scale"] * S, col("trouser", side))
         # 신발: 발끝 방향 타원
         fx, fy = pj[f"foot_{side}"][:2]
         _ellipse_rot(c, (fx + 3.5 * S, fy - 1 * S), 7 * S, 3.4 * S,
@@ -139,17 +145,20 @@ def render_shape(pose: dict, camera: dict = CAMERA) -> Image.Image:
     pd.rounded_rectangle([2 * S, 2 * S, 42 * S, 20 * S], 10 * S,
                          fill=SEMANTIC["pack_flap"] + (255,))
     pack = pack.rotate(-lean_deg, resample=Image.BICUBIC, expand=False)
+    if st["pack_scale"] != 1.0:
+        pack = pack.resize((round(pack.width * st["pack_scale"]),
+                            round(pack.height * st["pack_scale"])), Image.BICUBIC)
     c.alpha_composite(pack, (round(mx - 15 * S - pack.width / 2),
                              round(my - pack.height / 2)))
 
     # 몸통: 골반(넓음) -> 어깨 테이퍼 캡슐 + 셔츠 V + 넥타이
     _capsule(d, (hip[0], hip[1] + 6 * S), (neck[0], neck[1] - 2 * S),
-             25 * S, 23 * S, SEMANTIC["blazer"])
+             25 * st["torso_width_scale"] * S, 23 * st["torso_width_scale"] * S, SEMANTIC["blazer"])
     # 골반 커버 (바지 상단)
     _capsule(d, (hip[0] - 2 * S, hip[1] + 8 * S), (hip[0] + 2 * S, hip[1] - 2 * S),
-             24 * S, 23 * S, SEMANTIC["trouser"])
+             24 * st["torso_width_scale"] * S, 23 * st["torso_width_scale"] * S, SEMANTIC["trouser"])
     _capsule(d, (hip[0], hip[1] + 2 * S), (neck[0], neck[1] - 2 * S),
-             24 * S, 22 * S, SEMANTIC["blazer"])
+             24 * st["torso_width_scale"] * S, 22 * st["torso_width_scale"] * S, SEMANTIC["blazer"])
     # 셔츠 삼각 + 넥타이 줄
     sx = neck[0] + 6 * S
     d.polygon([(sx - 5 * S, neck[1] - 1 * S), (sx + 6 * S, neck[1] + 1 * S),
@@ -161,20 +170,23 @@ def render_shape(pose: dict, camera: dict = CAMERA) -> Image.Image:
     _capsule(d, neck, pj["head"], 8 * S, 8 * S, SEMANTIC["skin"])
     hx, hy = pj["head"][0] + 2 * S, pj["head"][1] - 5 * S
     head_ang = -math.degrees(pose["lean"] + pose["head_pitch"])
-    _ellipse_rot(c, (hx, hy), 14.5 * S, 16.5 * S, head_ang, SEMANTIC["skin"])
+    _ellipse_rot(c, (hx, hy), 14.5 * st["head_scale"] * S, 16.5 * st["head_scale"] * S, head_ang, SEMANTIC["skin"])
     # 머리카락: 머리 위쪽을 덮는 큰 타원을 살짝 뒤/위로 어긋나게
-    _ellipse_rot(c, (hx - 2.5 * S, hy - 4.5 * S), 15 * S, 15 * S,
+    _ellipse_rot(c, (hx - 2.5 * S, hy - 4.5 * st["head_scale"] * S), 15 * st["head_scale"] * S, 15 * st["head_scale"] * S,
                  head_ang, SEMANTIC["hair"])
     # 얼굴 앞쪽 피부 복원 (머리카락이 얼굴을 다 덮지 않게)
-    _ellipse_rot(c, (hx + 5.5 * S, hy + 3 * S), 9.5 * S, 12 * S,
+    _ellipse_rot(c, (hx + 5.5 * st["head_scale"] * S, hy + 3 * S), 9.5 * st["head_scale"] * S, 12 * st["head_scale"] * S,
                  head_ang, SEMANTIC["skin"])
     # 앞머리 경계
-    _ellipse_rot(c, (hx + 3 * S, hy - 8 * S), 11 * S, 8 * S,
+    _ellipse_rot(c, (hx + 3 * S, hy - 8 * st["head_scale"] * S), 11 * st["head_scale"] * S, 8 * st["head_scale"] * S,
                  head_ang, SEMANTIC["hair"])
 
     # 가까운 다리 -> 검 -> 가까운 팔
     leg(order[1])
-    wr, tip = pj["wrist_near"], pj["sword_tip"]
+    wr = pj["wrist_near"]
+    _tip = pj["sword_tip"]
+    tip = (wr[0] + (_tip[0] - wr[0]) * st["weapon_length_scale"],
+           wr[1] + (_tip[1] - wr[1]) * st["weapon_length_scale"], _tip[2])
     dx, dy = tip[0] - wr[0], tip[1] - wr[1]
     length = max(1.0, math.hypot(dx, dy))
     ux, uy = dx / length, dy / length
@@ -184,13 +196,13 @@ def render_shape(pose: dict, camera: dict = CAMERA) -> Image.Image:
     _capsule(d, (guard_at[0] - uy * 5 * S, guard_at[1] + ux * 5 * S),
              (guard_at[0] + uy * 5 * S, guard_at[1] - ux * 5 * S),
              3.5 * S, 3.5 * S, SEMANTIC["guard"])
-    _capsule(d, guard_at, tip, 5.5 * S, 1.2 * S, SEMANTIC["blade"])
+    _capsule(d, guard_at, tip, 5.5 * st["weapon_width_scale"] * S, 1.2 * st["weapon_width_scale"] * S, SEMANTIC["blade"])
     arm(order[1])
     return c
 
 
-def shape_frames(name: str, n: int) -> list[Image.Image]:
-    return [render_shape(p) for p in rig3d.poses3d(name, n)]
+def shape_frames(name: str, n: int, style: dict = None) -> list[Image.Image]:
+    return [render_shape(p, style=style) for p in rig3d.poses3d(name, n)]
 
 
 def make_sheet(frames: list[Image.Image], cols: int, cell_scale: int = 3,
