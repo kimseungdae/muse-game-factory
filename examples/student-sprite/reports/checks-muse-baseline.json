@@ -1,0 +1,384 @@
+{
+  "name": "sprite",
+  "frame": {
+    "width": 64,
+    "height": 64,
+    "alpha": "binary 0/255 only",
+    "anchor": {
+      "meaning": "foot contact point, bottom center",
+      "x": 32,
+      "y": 60
+    },
+    "scale": "integer scaling only, pixelated rendering"
+  },
+  "anchor": {
+    "x": 32,
+    "y": 60
+  },
+  "checks": [
+    {
+      "name": "frame_count",
+      "value": 14,
+      "threshold": {
+        "equals": 14
+      },
+      "status": "pass",
+      "detail": {
+        "walk": 8,
+        "attack": 6
+      }
+    },
+    {
+      "name": "frame_dimensions",
+      "value": 0,
+      "threshold": {
+        "max": 0,
+        "size": [
+          64,
+          64
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "empty_frames",
+      "value": 0,
+      "threshold": {
+        "max": 0
+      },
+      "status": "pass"
+    },
+    {
+      "name": "color_count",
+      "value": 24,
+      "threshold": {
+        "max": 24
+      },
+      "status": "pass"
+    },
+    {
+      "name": "semi_transparent_ratio",
+      "value": 0.0,
+      "threshold": {
+        "max": 0.0
+      },
+      "status": "pass",
+      "detail": {
+        "semi_transparent_px": 0,
+        "total_px": 57344
+      }
+    },
+    {
+      "name": "anchor_bottom_error_px",
+      "value": 0,
+      "threshold": {
+        "max": 1
+      },
+      "status": "pass",
+      "detail": {
+        "walk_00.png": 0,
+        "walk_01.png": 0,
+        "walk_02.png": 0,
+        "walk_03.png": 0,
+        "walk_04.png": 0,
+        "walk_05.png": 0,
+        "walk_06.png": 0,
+        "walk_07.png": 0,
+        "attack_00.png": 0,
+        "attack_01.png": 0,
+        "attack_02.png": 0,
+        "attack_03.png": 0,
+        "attack_04.png": 0,
+        "attack_05.png": 0
+      }
+    },
+    {
+      "name": "centroid_x_stddev_walk",
+      "value": 1.593,
+      "threshold": {
+        "max": 1.5
+      },
+      "status": "warn",
+      "detail": {
+        "kind": "walk",
+        "max_deviation_from_median": 3.52
+      }
+    },
+    {
+      "name": "centroid_x_stddev_attack",
+      "value": 0.964,
+      "threshold": {
+        "max": 1.5
+      },
+      "status": "pass",
+      "detail": {
+        "kind": "attack",
+        "max_deviation_from_median": 2.47
+      }
+    },
+    {
+      "name": "silhouette_iou_walk",
+      "value": {
+        "min": 0.6739,
+        "max": 0.9143,
+        "pairs": [
+          0.7712,
+          0.7894,
+          0.6739,
+          0.8902,
+          0.8588,
+          0.8649,
+          0.9143
+        ]
+      },
+      "threshold": {
+        "min": 0.75,
+        "max": 0.95
+      },
+      "status": "warn",
+      "detail": {
+        "kind": "walk"
+      }
+    },
+    {
+      "name": "silhouette_iou_attack",
+      "value": {
+        "min": 0.685,
+        "max": 0.9227,
+        "pairs": [
+          0.685,
+          0.7714,
+          0.7826,
+          0.9227,
+          0.9064
+        ]
+      },
+      "threshold": {
+        "min": 0.55,
+        "max": 0.9
+      },
+      "status": "warn",
+      "detail": {
+        "kind": "attack"
+      }
+    },
+    {
+      "name": "isolated_components",
+      "value": 0,
+      "threshold": {
+        "max": 0,
+        "component_max_px": 2
+      },
+      "status": "pass"
+    },
+    {
+      "name": "silhouette_height_deviation_px",
+      "value": 1,
+      "threshold": {
+        "max": 2
+      },
+      "status": "pass",
+      "detail": {
+        "walk": 0,
+        "attack": 1
+      }
+    }
+  ],
+  "summary": {
+    "pass": 9,
+    "warn": 3,
+    "fail": 0,
+    "not_run": [
+      "palette_deviation (고정 palette 없음, palette.guide는 생성 가이드로만 취급)"
+    ],
+    "frames": 14,
+    "animations": {
+      "walk": [
+        {
+          "file": "walk_00.png",
+          "bbox": [
+            20,
+            1,
+            46,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 34.35,
+          "silhouette_height": 60,
+          "opaque_px": 1067
+        },
+        {
+          "file": "walk_01.png",
+          "bbox": [
+            19,
+            1,
+            46,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 35.59,
+          "silhouette_height": 60,
+          "opaque_px": 1046
+        },
+        {
+          "file": "walk_02.png",
+          "bbox": [
+            18,
+            1,
+            45,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 33.98,
+          "silhouette_height": 60,
+          "opaque_px": 1087
+        },
+        {
+          "file": "walk_03.png",
+          "bbox": [
+            16,
+            1,
+            43,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 31.93,
+          "silhouette_height": 60,
+          "opaque_px": 1064
+        },
+        {
+          "file": "walk_04.png",
+          "bbox": [
+            18,
+            1,
+            45,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 32.22,
+          "silhouette_height": 60,
+          "opaque_px": 1070
+        },
+        {
+          "file": "walk_05.png",
+          "bbox": [
+            19,
+            1,
+            46,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 31.92,
+          "silhouette_height": 60,
+          "opaque_px": 1075
+        },
+        {
+          "file": "walk_06.png",
+          "bbox": [
+            20,
+            1,
+            47,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 31.34,
+          "silhouette_height": 60,
+          "opaque_px": 1051
+        },
+        {
+          "file": "walk_07.png",
+          "bbox": [
+            19,
+            1,
+            45,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 30.63,
+          "silhouette_height": 60,
+          "opaque_px": 1072
+        }
+      ],
+      "attack": [
+        {
+          "file": "attack_00.png",
+          "bbox": [
+            18,
+            4,
+            52,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 34.64,
+          "silhouette_height": 57,
+          "opaque_px": 1216
+        },
+        {
+          "file": "attack_01.png",
+          "bbox": [
+            15,
+            3,
+            49,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 31.92,
+          "silhouette_height": 58,
+          "opaque_px": 1266
+        },
+        {
+          "file": "attack_02.png",
+          "bbox": [
+            20,
+            4,
+            49,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 34.57,
+          "silhouette_height": 57,
+          "opaque_px": 1159
+        },
+        {
+          "file": "attack_03.png",
+          "bbox": [
+            19,
+            3,
+            55,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 33.66,
+          "silhouette_height": 58,
+          "opaque_px": 1162
+        },
+        {
+          "file": "attack_04.png",
+          "bbox": [
+            19,
+            4,
+            56,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 34.23,
+          "silhouette_height": 57,
+          "opaque_px": 1151
+        },
+        {
+          "file": "attack_05.png",
+          "bbox": [
+            20,
+            4,
+            57,
+            60
+          ],
+          "bottom_y": 60,
+          "centroid_x": 34.62,
+          "silhouette_height": 57,
+          "opaque_px": 1131
+        }
+      ]
+    }
+  }
+}

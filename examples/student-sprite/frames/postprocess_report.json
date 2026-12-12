@@ -1,0 +1,350 @@
+{
+  "name": "sprite",
+  "frame": {
+    "width": 64,
+    "height": 64,
+    "alpha": "binary 0/255 only",
+    "anchor": {
+      "meaning": "foot contact point, bottom center",
+      "x": 32,
+      "y": 60
+    },
+    "scale": "integer scaling only, pixelated rendering"
+  },
+  "anchor": {
+    "x": 32,
+    "y": 60
+  },
+  "animations": [
+    {
+      "name": "walk",
+      "kind": "walk",
+      "frames": [
+        {
+          "index": 0,
+          "empty": false,
+          "source_bbox": [
+            12,
+            82,
+            239,
+            600
+          ],
+          "bg_detected": [
+            255,
+            7,
+            255
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            19,
+            -9
+          ]
+        },
+        {
+          "index": 1,
+          "empty": false,
+          "source_bbox": [
+            0,
+            82,
+            239,
+            600
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            19,
+            -9
+          ]
+        },
+        {
+          "index": 2,
+          "empty": false,
+          "source_bbox": [
+            0,
+            82,
+            239,
+            600
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            18,
+            -9
+          ]
+        },
+        {
+          "index": 3,
+          "empty": false,
+          "source_bbox": [
+            0,
+            82,
+            239,
+            600
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            16,
+            -9
+          ]
+        },
+        {
+          "index": 4,
+          "empty": false,
+          "source_bbox": [
+            0,
+            82,
+            239,
+            600
+          ],
+          "bg_detected": [
+            250,
+            1,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            18,
+            -9
+          ]
+        },
+        {
+          "index": 5,
+          "empty": false,
+          "source_bbox": [
+            0,
+            82,
+            239,
+            600
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            19,
+            -9
+          ]
+        },
+        {
+          "index": 6,
+          "empty": false,
+          "source_bbox": [
+            0,
+            82,
+            239,
+            600
+          ],
+          "bg_detected": [
+            253,
+            1,
+            250
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            20,
+            -9
+          ]
+        },
+        {
+          "index": 7,
+          "empty": false,
+          "source_bbox": [
+            0,
+            82,
+            228,
+            600
+          ],
+          "bg_detected": [
+            255,
+            5,
+            255
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            19,
+            -9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attack",
+      "kind": "attack",
+      "frames": [
+        {
+          "index": 0,
+          "empty": false,
+          "source_bbox": [
+            26,
+            82,
+            319,
+            569
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            15,
+            -6
+          ]
+        },
+        {
+          "index": 1,
+          "empty": false,
+          "source_bbox": [
+            0,
+            76,
+            298,
+            569
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            15,
+            -6
+          ]
+        },
+        {
+          "index": 2,
+          "empty": false,
+          "source_bbox": [
+            37,
+            85,
+            289,
+            569
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            16,
+            -6
+          ]
+        },
+        {
+          "index": 3,
+          "empty": false,
+          "source_bbox": [
+            11,
+            81,
+            319,
+            569
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            18,
+            -6
+          ]
+        },
+        {
+          "index": 4,
+          "empty": false,
+          "source_bbox": [
+            0,
+            83,
+            319,
+            569
+          ],
+          "bg_detected": [
+            252,
+            0,
+            247
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            19,
+            -6
+          ]
+        },
+        {
+          "index": 5,
+          "empty": false,
+          "source_bbox": [
+            0,
+            82,
+            319,
+            569
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            20,
+            -6
+          ]
+        }
+      ]
+    }
+  ],
+  "empty_frames": [],
+  "scale": 0.11753371868978806,
+  "palette_source": "median_cut",
+  "palette": [
+    "#000000",
+    "#000002",
+    "#000306",
+    "#010101",
+    "#040003",
+    "#051237",
+    "#0e256b",
+    "#0e276b",
+    "#10000f",
+    "#101010",
+    "#101012",
+    "#101211",
+    "#180e16",
+    "#40322c",
+    "#6d6d6d",
+    "#6d6f6f",
+    "#6f6f6d",
+    "#6f6f6f",
+    "#716f71",
+    "#7c3d1b",
+    "#828282",
+    "#a0123c",
+    "#f4d4bd",
+    "#ffc9a5"
+  ],
+  "color_count": 24,
+  "grid": {
+    "cols": 8,
+    "rows": 2,
+    "cell_size": [
+      240,
+      640
+    ]
+  }
+}
