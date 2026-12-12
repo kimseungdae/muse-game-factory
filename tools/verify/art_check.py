@@ -3,7 +3,8 @@
 
 측정: 프레임 수/치수, 전체 색상 수, 팔레트 이탈, 반투명 비율, 앵커
 (발 최하단 y) 오차, 무게중심 x 흔들림, 인접 프레임 실루엣 IoU(걷기/공격
-구분), 고립 픽셀 덩어리 수, 실루엣 높이 편차, 빈 프레임.
+구분), 고립 픽셀 덩어리 수, 실루엣 높이 편차, 빈 프레임, 가장자리 잘림
+(프레임 테두리 불투명 픽셀).
 임계값은 규격 JSON의 thresholds에서 읽는다(기본값은 sprite_common 참조).
 
 종료 코드: 0 통과(warn 포함) / 1 FAIL(미달 항목 있음) /
@@ -259,6 +260,25 @@ def check(groups, spec):
             height_detail)
     else:
         not_run.append("silhouette_height_deviation_px (프레임 2장 미만)")
+
+    # 가장자리 잘림: 프레임 테두리에 닿은 불투명 픽셀 = 잘림 의심.
+    # 캐릭터/검/가방이 프레임 경계에서 잘리면 테두리에 픽셀이 남는다.
+    edge_detail, edge_total, min_margin = {}, 0, None
+    for _, name, m in all_metrics:
+        if not m["mask"]:
+            continue
+        xs = [x for x, _ in m["mask"]]
+        ys = [y for _, y in m["mask"]]
+        margin = min(min(xs), min(ys), W - 1 - max(xs), H - 1 - max(ys))
+        min_margin = margin if min_margin is None else min(min_margin, margin)
+        n = sum(1 for x, y in m["mask"]
+                if x == 0 or y == 0 or x == W - 1 or y == H - 1)
+        if n:
+            edge_detail[name] = {"edge_px": n, "margin_px": margin}
+            edge_total += n
+    add("edge_clipping_px", edge_total, {"max": 0},
+        "pass" if edge_total == 0 else "fail",
+        {"min_margin_px": min_margin, "frames": edge_detail or None})
 
     summary = {
         "pass": sum(1 for c in checks if c["status"] == "pass"),

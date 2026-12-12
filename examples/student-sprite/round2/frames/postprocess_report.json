@@ -1,0 +1,342 @@
+{
+  "name": "sprite",
+  "frame": {
+    "width": 64,
+    "height": 64,
+    "alpha": "binary 0/255 only",
+    "anchor": {
+      "meaning": "foot contact point, bottom center",
+      "x": 32,
+      "y": 60
+    },
+    "scale": "integer scaling only, pixelated rendering"
+  },
+  "anchor": {
+    "x": 32,
+    "y": 60
+  },
+  "animations": [
+    {
+      "name": "walk",
+      "kind": "walk",
+      "frames": [
+        {
+          "index": 0,
+          "empty": false,
+          "source_bbox": [
+            6,
+            6,
+            404,
+            533
+          ],
+          "bg_detected": [
+            250,
+            1,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            22,
+            25
+          ]
+        },
+        {
+          "index": 1,
+          "empty": false,
+          "source_bbox": [
+            6,
+            5,
+            314,
+            534
+          ],
+          "bg_detected": [
+            250,
+            1,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            23,
+            25
+          ]
+        },
+        {
+          "index": 2,
+          "empty": false,
+          "source_bbox": [
+            5,
+            5,
+            413,
+            534
+          ],
+          "bg_detected": [
+            250,
+            0,
+            251
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            20,
+            25
+          ]
+        },
+        {
+          "index": 3,
+          "empty": false,
+          "source_bbox": [
+            6,
+            6,
+            451,
+            533
+          ],
+          "bg_detected": [
+            252,
+            0,
+            251
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            19,
+            25
+          ]
+        },
+        {
+          "index": 4,
+          "empty": false,
+          "source_bbox": [
+            5,
+            5,
+            336,
+            534
+          ],
+          "bg_detected": [
+            252,
+            0,
+            251
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            22,
+            25
+          ]
+        },
+        {
+          "index": 5,
+          "empty": false,
+          "source_bbox": [
+            5,
+            5,
+            372,
+            534
+          ],
+          "bg_detected": [
+            252,
+            0,
+            251
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            23,
+            25
+          ]
+        },
+        {
+          "index": 6,
+          "empty": false,
+          "source_bbox": [
+            6,
+            7,
+            403,
+            533
+          ],
+          "bg_detected": [
+            252,
+            0,
+            251
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            22,
+            25
+          ]
+        },
+        {
+          "index": 7,
+          "empty": false,
+          "source_bbox": [
+            6,
+            6,
+            424,
+            532
+          ],
+          "bg_detected": [
+            250,
+            1,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            20,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attack",
+      "kind": "attack",
+      "frames": [
+        {
+          "index": 0,
+          "empty": false,
+          "source_bbox": [
+            6,
+            7,
+            428,
+            533
+          ],
+          "bg_detected": [
+            252,
+            0,
+            247
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            19,
+            25
+          ]
+        },
+        {
+          "index": 1,
+          "empty": false,
+          "source_bbox": [
+            5,
+            5,
+            330,
+            534
+          ],
+          "bg_detected": [
+            249,
+            0,
+            246
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            18,
+            25
+          ]
+        },
+        {
+          "index": 2,
+          "empty": false,
+          "source_bbox": [
+            6,
+            6,
+            472,
+            533
+          ],
+          "bg_detected": [
+            252,
+            0,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            15,
+            25
+          ]
+        },
+        {
+          "index": 3,
+          "empty": false,
+          "source_bbox": [
+            6,
+            6,
+            662,
+            533
+          ],
+          "bg_detected": [
+            250,
+            1,
+            249
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            18,
+            25
+          ]
+        },
+        {
+          "index": 4,
+          "empty": false,
+          "source_bbox": [
+            0,
+            7,
+            586,
+            533
+          ],
+          "bg_detected": [
+            249,
+            0,
+            246
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            16,
+            25
+          ]
+        },
+        {
+          "index": 5,
+          "empty": false,
+          "source_bbox": [
+            6,
+            6,
+            431,
+            533
+          ],
+          "bg_detected": [
+            249,
+            0,
+            246
+          ],
+          "isolated_removed": 0,
+          "offset": [
+            18,
+            25
+          ]
+        }
+      ]
+    }
+  ],
+  "empty_frames": [],
+  "scale": 0.06625014324105528,
+  "palette_source": "median_cut",
+  "palette": [
+    "#000000",
+    "#000002",
+    "#000101",
+    "#01336f",
+    "#033572",
+    "#040406",
+    "#0e336c",
+    "#1a1a1a",
+    "#252525",
+    "#252527",
+    "#252728",
+    "#292929",
+    "#2f2e31",
+    "#2f2f2f",
+    "#351f1f",
+    "#4c4a53",
+    "#5d2c20",
+    "#696969",
+    "#755c58",
+    "#83462c",
+    "#a39b99",
+    "#fce5cc",
+    "#ffdbbb",
+    "#ffdcb8"
+  ],
+  "color_count": 24
+}

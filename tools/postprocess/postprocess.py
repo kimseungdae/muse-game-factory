@@ -356,12 +356,15 @@ def run(groups, spec, out_dir):
         scale = min([1.0] + [W / s[0] for _, _, s in measured]
                     + [H / s[1] for _, _, s in measured])
     else:
+        # 가장자리 여백 1px를 남긴다: 캔버스 끝에 딱 붙으면 잘림으로
+        # 읽히고 verify의 edge_clipping 검사가 잡는다.
+        margin = 1
         scale = 1.0
         for (x0, y0, x1, y1), foot_cx, _ in measured:
             scale = min(scale,
-                        (anchor_x + 1) / (foot_cx - x0 + 1),
-                        (W - anchor_x) / (x1 - foot_cx + 1),
-                        (anchor_y + 1) / (y1 - y0 + 1))
+                        (anchor_x - margin) / max(1.0, foot_cx - x0),
+                        (W - 1 - margin - anchor_x) / max(1.0, x1 - foot_cx),
+                        (anchor_y - margin) / max(1.0, y1 - y0))
     report["scale"] = scale
 
     # cell 정렬용 공통 오프셋: 합집합 bbox 하단/발 중심을 앵커에 맞춘다

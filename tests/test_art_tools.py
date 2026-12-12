@@ -150,7 +150,7 @@ class ArtToolsTest(unittest.TestCase):
                          "semi_transparent_ratio", "anchor_bottom_error_px",
                          "centroid_x_stddev_walk", "silhouette_iou_walk",
                          "silhouette_iou_attack", "isolated_components",
-                         "silhouette_height_deviation_px"):
+                         "silhouette_height_deviation_px", "edge_clipping_px"):
             self.assertIn(expected, names)
             self.assertIn(names[expected]["status"], ("pass", "warn"))
         self.assertGreaterEqual(names["silhouette_iou_walk"]["value"]["min"], 0.75)
