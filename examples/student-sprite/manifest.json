@@ -38,7 +38,7 @@
   {
    "checks": "round7/reports/checks-round7.json",
    "checks_summary": "pass 12 / warn 1 / fail 0 / not_run 1",
-   "human_verdict": "PENDING — 사람 GIF 승인 전 VISUAL_APPROVED 금지",
+   "human_verdict": "SUPERSEDED — 규칙 렌더링은 보조로 정리, 복셀 본선 확정 (2026-12-13)",
    "id": "round7-dnf-measured",
    "notes": "실제 DNF 스크린샷 실측 재조정: 약 4.5등신, 머리 25%, 외곽선 1px, 5톤 명암, 48색. 6라운드 치비 해석은 레퍼런스 미확인 실수"
   },
@@ -46,14 +46,49 @@
    "checks": "round8/reports/checks-round8.json",
    "checks_summary": "pass 6 / warn 2 / fail 5 / not_run 1 — IoU/중심/잘림 fail은 청크 간 드리프트와 생성 포즈 편차",
    "cost": "free (included)",
-   "human_verdict": "PENDING — 사람 GIF 승인 전 VISUAL_APPROVED 금지",
+   "human_verdict": "REJECTED/ABANDONED — \"아... 포기다.. 이건 안된다.. 약간의 유의미한점은 있는데.. 너무 애매하게 나온다.. 포기포기 그냥 복셀이.최고인거 같아.\" (2026-12-13)",
    "id": "round8-shape-gen",
    "notes": "DNF 레퍼런스 학습(reference-analysis.md) 후 쉐이프 청크 8장 생성 변환. 성인 모험가/교복 스타일 의상 설정으로 거부 없이 생성. 기준 이미지 포함본은 포즈 복제 실패로 gen2/gen3 채택",
    "tool": "Muse image generation (shape reference chunks)"
   }
  ],
  "experiment": "A",
- "human_approval": "REJECTED round1 — 사용자 원문: \"이미지 잘리고 동작도 어설프고 퀄리티도 별로야\" (2026-12-13). round2 사람 승인 대기",
+ "final_decision": {
+  "abandon_reason": [
+   "청크 간 동일성 드리프트(머리색 톤/눈/벨트 유무가 6프레임마다 전환)",
+   "그림 퀄리티가 애매함 — 회화 디테일은 얻었으나 프레임 일관성 수치 fail 5",
+   "생성 모델 의존(거부 이력, 재현성 없음)"
+  ],
+  "abandoned": "shape-reference generation conversion (round8) — 포기",
+  "auxiliary_methods": {
+   "cutout": "보조/실험 기록 (round3-4) — 덧붙인 티, 방향별 파츠 세트 필요",
+   "direct_generation": "포기 (round1-2) — 잘림/동작/동일성 통제 불가",
+   "rule_rendering_sprite_forge": "보조/실험 기록 (round6-7) — 비율/명암은 되나 회화 디테일 한계",
+   "shape_generation": "포기 (round5/8) — 동일성 드리프트"
+  },
+  "date": "2026-12-13",
+  "human_quote": "아... 포기다.. 이건 안된다.. 약간의 유의미한점은 있는데.. 너무 애매하게 나온다.. 포기포기 그냥 복셀이.최고인거 같아.",
+  "mainline": "voxel (round4) — 3D 스틱맨 뼈대 + 복셀 블록 모델링 + 관절 회전 + 카메라 스샷 + 커버리지 반투명 후보정",
+  "preserved_learnings": [
+   "쉐이프 레퍼런스로 포즈 유지는 가능함을 확인(기준 이미지 없이 쉐이프+텍스트)",
+   "DNF 레퍼런스 실측 수치(round8/reference-analysis.md): 4.5등신, 머리 22~25%, 외곽선 1px, 다톤 명암, 고유색 1,042~2,217, 채도 0.32~0.40, 무기 키의 70~85%",
+   "커버리지 반투명 후보정 규격(4라운드)",
+   "걷기 30/공격 18프레임, 뼈대 동작 승인 수준"
+  ],
+  "visual_approved": false,
+  "visual_approved_note": "복셀 본선 확정은 방향 결정이며, 최종 에셋 VISUAL_APPROVED 승격은 사람 GIF 승인 후",
+  "voxel_next_tasks": [
+   "얼굴/머리 대비: 어두운 배경에서 검은 머리카락이 묻힘 — 림라이트/머리색 명도 조정, 실제 표시 크기(44/60/80px)에서 얼굴 가독성 게이트",
+   "검 가독성: 실제 크기에서 검 실루엣이 안 읽힘 — 날 폭/명도 대비/무기 길이(DNF 실측 키의 70~85%) 조정, 잘림 검사와 병행",
+   "복셀 단위 세밀화: 현재 3.6px 단위 — 단위를 줄이거나 부위별 가변 단위(얼굴/손은세밀하게)로 디테일 향상, 각진 느낌 완화",
+   "DNF 실측 비율 적용: 4.5등신/머리 22~25%/다톤 명암/차분한 팔레트를 복셀 모델에 반영",
+   "방향 세트 검증: 정면/후면/대각 GIF를 실제 표시 크기로 사람 판정",
+   "걷기 발 접지 슬라이딩 수치 검사 추가",
+   "캐릭터 설정 분리: 다른 캐릭터(궁수/수문장/도깨비) 복셀 모델 재사용 구조",
+   "사람 GIF 승인 후에만 VISUAL_APPROVED 승격 (본선 확정과 최종 에셋 승인은 별개)"
+  ]
+ },
+ "human_approval": "REJECTED round1 — 사용자 원문: \"이미지 잘리고 동작도 어설프고 퀄리티도 별로야\" (2026-12-13). round2 사람 승인 대기 | 최종 결정 2026-12-13: \"아... 포기다.. 이건 안된다.. 약간의 유의미한점은 있는데.. 너무 애매하게 나온다.. 포기포기 그냥 복셀이.최고인거 같아.\"",
  "round3": {
   "canvas": [
    160,
@@ -83,5 +118,5 @@
   "status": "PENDING_HUMAN_APPROVAL"
  },
  "spec": "spec.json",
- "status": "GENERATED round6 sprite-forge — 사람 GIF 승인 대기"
+ "status": "DECIDED 2026-12-13 — 복셀 본선 확정, 쉐이프 생성 변환 포기. VISUAL_APPROVED는 사람 GIF 승인 대기"
 }
