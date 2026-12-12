@@ -10,12 +10,13 @@ import json
 from collections import deque
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 # 임계값 기본값. 규격 파일의 "thresholds"가 항목별로 덮어쓴다.
 DEFAULT_THRESHOLDS = {
     "max_colors": 24,
-    "semi_transparent_ratio_max": 0.0,
+    "semi_transparent_ratio_max": 0.0,  # 구 규격(참고용)
+    "interior_semi_transparent_px_max": 0,  # 경계 반투명은 허용, 내부만 금지
     "anchor_error_px_max": 1,
     "centroid_x_stddev_px_max": 1.5,
     "attack_centroid_x_stddev_px_max": 3.0,
@@ -256,12 +257,29 @@ def frame_metrics(img, alpha_threshold=128):
     rgba = img.convert("RGBA")
     w, h = rgba.size
     mask = opaque_mask(rgba, alpha_threshold)
-    semi = sum(1 for px in rgba.getdata() if 0 < px[3] < 255)
+    alpha = rgba.split()[3].load()
+    semi = boundary_semi = interior_semi = 0
+    for y in range(h):
+        for x in range(w):
+            if 0 < alpha[x, y] < 255:
+                semi += 1
+                # 경계 반투명: 투명 픽셀과 맞닿은 소수 커버리지 픽셀 (허용)
+                # 내부 반투명: 투명과 안 닿은 반투명 (금지: 구멍/오염 신호)
+                # 경계: 이웃에 낮은 커버리지(<128) 픽셀이 있는 반투명 띠.
+                # 내부: 사방이 전부 높은 커버리지인데 혼자 반투명인 픽셀.
+                if any(not (0 <= x + dx < w and 0 <= y + dy < h)
+                       or alpha[x + dx, y + dy] < 128
+                       for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy):
+                    boundary_semi += 1
+                else:
+                    interior_semi += 1
     colors = {px[:3] for px in rgba.getdata() if px[3] >= alpha_threshold}
     m = {
         "width": w, "height": h,
         "opaque_px": len(mask),
         "semi_transparent_px": semi,
+        "boundary_semi_px": boundary_semi,
+        "interior_semi_px": interior_semi,
         "colors": colors,
         "mask": mask,
         "bbox": None, "bottom_y": None, "centroid_x": None,
@@ -283,3 +301,84 @@ def silhouette_iou(mask_a, mask_b):
     if not union:
         return 1.0
     return len(mask_a & mask_b) / len(union)
+
+
+# ------------------------------------------------------------ 소수 픽셀 후보정
+def coverage_downscale(img, size):
+    """고해상도 렌더를 목표 크기로 축소하되 소수 픽셀을 반투명으로 남긴다.
+
+    사용자 지적 (실험 A 4라운드): "실제 줄으면 애매하게 픽셀이 반개 또는
+    0.3개 이런식으로 되어버릴꺼야 그래서 픽셀 후보정을 해야될꺼 같은데
+    소수점은 반투명으로 처리하는거지"
+
+    알파 = 픽셀 커버리지 비율, 색상 = 커버리지 가중 평균 (premultiplied
+    BOX 축소 후 unpremultiply). 내부 픽셀은 불투명하게 남고 경계 소수
+    픽셀만 반투명이 된다. 이진 알파로 강제하면 계단/깜빡임이 생긴다.
+    """
+    rgba = img.convert("RGBA")
+    if rgba.size == size:
+        return rgba
+    r, g, b, a = rgba.split()
+    # premultiply: 채널*알파/255 (BOX 축소하면 커버리지 가중합)
+    premul = Image.merge("RGBA", (ImageChops.multiply(r, a),
+                                  ImageChops.multiply(g, a),
+                                  ImageChops.multiply(b, a), a))
+    small = premul.resize(size, Image.BOX)
+    out = Image.new("RGBA", size, (0, 0, 0, 0))
+    sp, op = small.load(), out.load()
+    for y in range(size[1]):
+        for x in range(size[0]):
+            pr, pg, pb, pa = sp[x, y]
+            if pa == 0:
+                continue
+            op[x, y] = (min(255, pr * 255 // pa), min(255, pg * 255 // pa),
+                        min(255, pb * 255 // pa), pa)
+    return out
+
+
+def quantize_preserve_alpha(frames, max_colors=24):
+    """공유 팔레트 양자화하되 알파(커버리지)는 그대로 유지한다.
+
+    순서: 커버리지 축소 -> 팔레트 양자화(색상만) -> 알파 재부착.
+    팔레트는 알파>=128 픽셀만으로 뽑아 경계 반투명 색이 팔레트를
+    오염시키지 않게 한다. 반대로 양자화 후 축소하면 팔레트 색이
+    섞여 색상 수가 다시 늘어난다.
+    """
+    samples = []
+    for f in frames:
+        samples += [px[:3] for px in list(f.convert("RGBA").getdata())[::4]
+                    if px[3] >= 128]
+    if not samples:
+        return frames
+    strip = Image.new("RGB", (len(samples), 1))
+    strip.putdata(samples)
+    pal_img = strip.quantize(colors=max_colors, method=Image.MEDIANCUT)
+    out = []
+    for f in frames:
+        rgba = f.convert("RGBA")
+        q = rgba.convert("RGB").quantize(palette=pal_img,
+                                         dither=Image.NONE).convert("RGB")
+        img = q.convert("RGBA")
+        img.putalpha(rgba.split()[3])
+        # 내부 반투명 스냅: 사방이 높은 커버리지인 반투명 픽셀은
+        # 실루엣 내부이므로 불투명으로 확정한다 (경계 띠만 반투명 유지)
+        alpha = img.split()[3]
+        for _ in range(4):  # 반투명 덩어리도 안쪽부터 확정
+            ap = alpha.load()
+            snap = [(x, y) for y in range(img.height) for x in range(img.width)
+                    if 0 < ap[x, y] < 255 and all(
+                        0 <= x + dx < img.width and 0 <= y + dy < img.height
+                        and ap[x + dx, y + dy] >= 128
+                        for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy)]
+            if not snap:
+                break
+            for x, y in snap:
+                alpha.putpixel((x, y), 255)
+        img.putalpha(alpha)
+        px = img.load()
+        for y in range(img.height):
+            for x in range(img.width):
+                if px[x, y][3] == 0:
+                    px[x, y] = (0, 0, 0, 0)
+        out.append(img)
+    return out

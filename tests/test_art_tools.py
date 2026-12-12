@@ -164,7 +164,12 @@ class ArtToolsTest(unittest.TestCase):
         img = Image.open(target).convert("RGBA")
         draw = ImageDraw.Draw(img)
         draw.rectangle([2, 2, 3, 2], fill=(255, 0, 255, 255))   # 고립 덩어리(2px)
-        draw.rectangle([58, 2, 62, 6], fill=(10, 20, 30, 128))  # 반투명
+        # 내부 반투명: 불투명 영역 한가운데를 반투명으로 오염 (경계 반투명은 허용)
+        px = img.load()
+        cx, cy = next((x, y) for y in range(8, 56) for x in range(8, 56)
+                      if all(px[x + dx, y + dy][3] == 255
+                             for dx in (-2, 0, 2) for dy in (-2, 0, 2)))
+        draw.rectangle([cx - 1, cy - 1, cx + 1, cy + 1], fill=(10, 20, 30, 128))
         img.save(target)
         result = run_tool(ART_CHECK, "--spec", str(self.spec_path),
                           "--frames-dir", str(self.out / "frames"))

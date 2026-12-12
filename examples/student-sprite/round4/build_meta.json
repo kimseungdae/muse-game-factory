@@ -1,0 +1,19 @@
+{
+ "canvas": [
+  160,
+  128
+ ],
+ "anchor": [
+  74,
+  115
+ ],
+ "supersample": 4,
+ "voxel_px": 3.6,
+ "variants": [
+  "cutout-a",
+  "cutout-b",
+  "cutout-a-nocover",
+  "voxel-side",
+  "voxel-diag"
+ ]
+}

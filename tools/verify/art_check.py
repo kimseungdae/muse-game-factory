@@ -167,15 +167,19 @@ def check(groups, spec):
                        + (", palette.guide는 생성 가이드로만 취급)"
                           if spec.get("palette_guide") else ")"))
 
-    # 반투명 비율
+    # 반투명: 경계 소수 커버리지 픽셀은 허용, 내부 반투명만 금지
+    # (규격 개정 4라운드: 소수 픽셀은 반투명으로 처리한다)
     total_px = sum(m["width"] * m["height"] for _, _, m in all_metrics)
     semi_px = sum(m["semi_transparent_px"] for _, _, m in all_metrics)
-    ratio = semi_px / total_px if total_px else 0.0
-    add("semi_transparent_ratio", round(ratio, 6),
-        {"max": thr["semi_transparent_ratio_max"]},
-        _status_upper(ratio, thr["semi_transparent_ratio_max"],
-                          warn_thr.get("semi_transparent_ratio_max")),
-        {"semi_transparent_px": semi_px, "total_px": total_px})
+    boundary_px = sum(m.get("boundary_semi_px", 0) for _, _, m in all_metrics)
+    interior_px = sum(m.get("interior_semi_px", 0) for _, _, m in all_metrics)
+    add("semi_transparent_ratio", round(semi_px / total_px, 6) if total_px else 0.0,
+        {"boundary_allowed": True,
+         "interior_max": thr.get("interior_semi_transparent_px_max", 0)},
+        _status_upper(interior_px,
+                      thr.get("interior_semi_transparent_px_max", 0), None),
+        {"semi_transparent_px": semi_px, "boundary_semi_px": boundary_px,
+         "interior_semi_px": interior_px, "total_px": total_px})
 
     nonempty = [(a, n, m) for a, n, m in all_metrics if m["opaque_px"] > 0]
 
