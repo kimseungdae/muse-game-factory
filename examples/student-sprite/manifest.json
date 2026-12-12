@@ -34,6 +34,13 @@
    "rejected_siblings": "round2 A: 걷기 자세 붕괴+그림자. round2 B: 걷기 7프레임, 공격 검/궤적이 셀 경계 초과(잘림)",
    "sheet": "round2/candidates/media-generation-student-walk-round2-c-*.png + media-generation-student-attack-round2-c-*.png",
    "tool": "Muse image generation (walk/attack separate sheets)"
+  },
+  {
+   "checks": "round7/reports/checks-round7.json",
+   "checks_summary": "pass 12 / warn 1 / fail 0 / not_run 1",
+   "human_verdict": "PENDING — 사람 GIF 승인 전 VISUAL_APPROVED 금지",
+   "id": "round7-dnf-measured",
+   "notes": "실제 DNF 스크린샷 실측 재조정: 약 4.5등신, 머리 25%, 외곽선 1px, 5톤 명암, 48색. 6라운드 치비 해석은 레퍼런스 미확인 실수"
   }
  ],
  "experiment": "A",
@@ -60,12 +67,12 @@
   "shape": "round5/shape/ chunk sheets 8 (6 frames each), round5/frames/ 48 frames 160x128, shape_walk_x3.gif, shape_attack_x3.gif",
   "status": "SHAPE DONE, GENERATION BLOCKED — 사람 결정 대기"
  },
- "spec": "spec.json",
- "status": "GENERATED round6 sprite-forge — 사람 GIF 승인 대기",
  "round6": {
-  "method": "own sprite-forge rule renderer (tools/sprite-forge) on round5 shape; DNF-inspired proportions (style only, original character)",
   "checks": "round6/reports/checks-round6.json",
   "checks_summary": "pass 13 / warn 0 / fail 0 / not_run 1",
+  "method": "own sprite-forge rule renderer (tools/sprite-forge) on round5 shape; DNF-inspired proportions (style only, original character)",
   "status": "PENDING_HUMAN_APPROVAL"
- }
+ },
+ "spec": "spec.json",
+ "status": "GENERATED round6 sprite-forge — 사람 GIF 승인 대기"
 }

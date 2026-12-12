@@ -1,8 +1,8 @@
 {
- "description": "오리지널 교복 학생. 스타일 레퍼런스는 던전앤파이터 인게임 도트 캐릭터의 비율/외곽선/명암/무기 과장만 참고하고 캐릭터 자체는 복사하지 않는다.",
+ "description": "오리지널 교복 학생. 7라운드: 실제 DNF 스크린샷 레퍼런스 실측 비율(성인형 약 4.5등신, 머리 22~25%, 긴 무기, 얇은 외곽선, 다톤 명암)만 참고하고 캐릭터/아트는 복사하지 않는다.",
  "details": {
   "blade_ridge": true,
-  "blush": true,
+  "blush": false,
   "brow": true,
   "buttons": true,
   "eye": true,
@@ -45,14 +45,14 @@
  ],
  "materials": {
   "blade": {
-   "light": "#ffffff",
    "base": "#cfe8ff",
-   "dark": "#7fb2dd"
+   "dark": "#7fb2dd",
+   "light": "#ffffff"
   },
   "blazer": {
-   "light": "#5b7fd4",
-   "base": "#2f4a8f",
-   "dark": "#1a2a52"
+   "base": "#35466e",
+   "dark": "#1d2742",
+   "light": "#66779e"
   },
   "grip": {
    "base": "#5e3f24",
@@ -65,14 +65,14 @@
    "light": "#ffd34d"
   },
   "hair": {
-   "light": "#5a5480",
-   "base": "#2e2a4a",
-   "dark": "#17142a"
+   "base": "#35304e",
+   "dark": "#1b182b",
+   "light": "#6a6484"
   },
   "pack": {
-   "light": "#d99a55",
    "base": "#a96a32",
-   "dark": "#6e421c"
+   "dark": "#6e421c",
+   "light": "#d99a55"
   },
   "pack_flap": {
    "base": "#a9743f",
@@ -95,45 +95,46 @@
    "light": "#ffd9b0"
   },
   "tie": {
-   "light": "#ff7a5c",
    "base": "#e03428",
-   "dark": "#96200f"
+   "dark": "#96200f",
+   "light": "#ff7a5c"
   },
   "trouser": {
-   "base": "#646b7a",
-   "dark": "#424854",
-   "light": "#8b93a3"
+   "base": "#565d6b",
+   "dark": "#343945",
+   "light": "#7d8492"
   }
  },
- "max_colors": 24,
+ "max_colors": 48,
  "name": "student",
  "outline": "#14161f",
  "outline_mode": "silhouette",
- "style_reference": {
-  "name": "DNF-inspired (style only, original character)",
-  "view": "2.5D belt-scroll side/diagonal, facing right",
-  "proportions": {
-   "total_heads": 2.8,
-   "head_height_ratio_of_total": 0.36,
-   "head_width_px_at_canvas": 36,
-   "torso_height_ratio": 0.3,
-   "leg_height_ratio": 0.34,
-   "limb_thickness": "short and thick: upper arm 14px, thigh 17px at 160x128 canvas",
-   "weapon_length_ratio_of_height": 0.55,
-   "weapon_width_px": 9
-  },
-  "outline_px": 2,
-  "shading_tones_per_material": 3,
-  "light_dir": "upper-left/front",
-  "color_contrast": "high saturation, dark outline, bright accent (tie/blade/guard)"
- },
+ "outline_width": 1,
+ "shading_tones": 5,
  "style": {
-  "head_scale": 1.22,
-  "limb_width_scale": 1.22,
-  "torso_width_scale": 1.08,
-  "weapon_length_scale": 1.16,
-  "weapon_width_scale": 1.7,
-  "pack_scale": 0.88
+  "head_scale": 0.74,
+  "limb_width_scale": 0.8,
+  "pack_scale": 0.72,
+  "torso_width_scale": 0.84,
+  "weapon_length_scale": 1.18,
+  "weapon_width_scale": 0.75
  },
- "outline_width": 2
+ "style_reference": {
+  "color_contrast": "muted painterly palette, many intermediate tones, dark thin outline, saturated accents only locally",
+  "detail_density": "high: layered clothing, hair clumps, folds, accessories; face small at display size",
+  "name": "DNF actual screenshot measured (style only, original character)",
+  "outline_px": 1,
+  "proportions": {
+   "head_height_ratio_of_total": 0.23,
+   "leg_height_ratio": 0.42,
+   "limb_thickness": "slim adult limbs, not chibi",
+   "torso_height_ratio": 0.35,
+   "total_heads": 4.5,
+   "weapon_length_ratio_of_height": "0.85 reference; canvas clipping limits applied scale to approx 0.70",
+   "weapon_width": "slim shaft/blade"
+  },
+  "reference": "user-supplied screenshot 640x480, protagonist approx 70-85px tall (15-18% of screen height)",
+  "shading_tones_per_material": 5,
+  "view": "2.5D belt-scroll diagonal, body 3/4, ground plane visible"
+ }
 }

@@ -116,24 +116,26 @@ def _shift(mask, dx, dy):
     return out
 
 
-def tone_map(labels, light_dir):
-    """부위별 3톤: 광원 쪽 테두리 light(2), 반대 테두리 dark(0), 내부 base(1)."""
+def tone_map(labels, light_dir, tones=3):
+    """부위별 명암 밴드. tones=5면 테두리에서 안쪽으로
+    dark2/dark/base/light/light2의 5단계 회화적 그라데이션을 만든다."""
     lx, ly = light_dir
     # 광원 방향 단위 스텝 (예: (-1,-1))
     sx = int(round(lx)) or (1 if lx > 0 else -1)
     sy = int(round(ly)) or (1 if ly > 0 else -1)
-    tone = np.ones(labels.shape, dtype=np.int32)
+    mid = tones // 2
+    tone = np.full(labels.shape, mid, dtype=np.int32)
     for lab in np.unique(labels):
         if lab < 0:
             continue
         mask = labels == lab
-        # 광원 반대쪽 이웃이 부위 밖이면 그 픽셀은 광원 쪽 테두리
-        light_edge = mask & ~_shift(mask, sx, sy)
-        light_edge |= mask & ~_shift(mask, sx * 2, sy * 2) & _shift(light_edge, -sx, -sy)
-        dark_edge = mask & ~_shift(mask, -sx, -sy)
-        dark_edge |= mask & ~_shift(mask, -sx * 2, -sy * 2) & _shift(dark_edge, sx, sy)
-        tone[dark_edge] = 0
-        tone[light_edge] = 2
+        # 광원 방향 거리 밴드: 광원 쪽 테두리부터 밝게, 반대쪽부터 어둡게
+        for step in range(1, mid + 1):
+            light_edge = mask & ~_shift(mask, sx * step, sy * step)
+            dark_edge = mask & ~_shift(mask, -sx * step, -sy * step)
+            # 바깥 밴드(step=1)가 가장 극단, 안쪽으로 갈수록 base에 접근
+            tone[dark_edge] = min(tone[dark_edge].min(initial=mid), step - 1) if False else np.minimum(tone[dark_edge], step - 1)
+            tone[light_edge] = np.maximum(tone[light_edge], tones - step)
     return tone
 
 
@@ -287,20 +289,26 @@ def forge_frame(pose, cfg, camera=shape.CAMERA):
     alpha_img = coverage_downscale(hires, CANVAS).split()[3]
     alpha = np.asarray(alpha_img).astype(np.int32)
 
-    tone = tone_map(labels, cfg.get("light_dir", [-0.7, -0.7]))
+    tones = int(cfg.get("shading_tones", 3))
+    tone = tone_map(labels, cfg.get("light_dir", [-0.7, -0.7]), tones)
     mats = cfg["materials"]
-    tone_names = ["dark", "base", "light"]
+    def tone_color(mat, t):
+        # 5톤: dark/base/light에서 중간톤을 보간해 회화적 단계를 늘린다
+        stops = [hex2rgb(mat["dark"]), hex2rgb(mat["base"]), hex2rgb(mat["light"])]
+        pos = t / max(1, tones - 1) * 2
+        lo = min(1, int(pos)); frac = pos - lo
+        return tuple(round(stops[lo][c] * (1 - frac) + stops[lo + 1][c] * frac)
+                     for c in range(3))
     img = np.zeros((CANVAS[1], CANVAS[0], 4), dtype=np.uint8)
     for i, name in enumerate(names):
         mat = mats.get(name)
         if mat is None:
             continue
-        for t in range(3):
+        for t in range(tones):
             sel = (labels == i) & (tone == t) & ~far
-            img[sel, :3] = hex2rgb(mat[tone_names[t]])
-            # 먼 쪽은 한 단계 어둡게
+            img[sel, :3] = tone_color(mat, t)
             sel_far = (labels == i) & (tone == t) & far
-            img[sel_far, :3] = hex2rgb(mat[tone_names[max(0, t - 1)]])
+            img[sel_far, :3] = tone_color(mat, max(0, t - 1))
     img[:, :, 3] = np.where(labels >= 0, np.maximum(alpha, 128), alpha)
     img[labels < 0, 3] = np.minimum(img[labels < 0, 3], 127)
     out = Image.fromarray(img)
