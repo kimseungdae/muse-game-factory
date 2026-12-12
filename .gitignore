@@ -1,0 +1,19 @@
+# 비밀값 / 로컬 설정
+.env
+.env.*
+*.secret.*
+config.json
+secrets.json
+
+# 생성 후보와 캡처 산출물 (승인본만 커밋)
+assets/candidates/
+captures/
+*.tmp.png
+
+# 도구 캐시 / 빌드 산출물
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/
+.DS_Store

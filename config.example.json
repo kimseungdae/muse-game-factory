@@ -1,0 +1,1 @@
+{"art":{"frameSize":[64,64],"integerScaleOnly":true,"maxColorsPerCharacter":24},"generation":{"adapter":"pixellab","candidatesPerRound":4,"costLimitUsd":5},"notes":"API 키는 여기에 넣지 마세요. 환경변수로만 받습니다.","paths":{"assets":"assets","baselines":"baselines","captures":"captures"},"runtime":"web"}
