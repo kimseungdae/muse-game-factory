@@ -1,0 +1,136 @@
+{
+ "animations": [
+  {
+   "fps": 24,
+   "frames": 30,
+   "loop": true,
+   "name": "walk"
+  },
+  {
+   "fps": 24,
+   "frames": 18,
+   "loop": false,
+   "name": "attack"
+  }
+ ],
+ "asset_id": "student-sprite",
+ "character": {
+  "description": "Korean school-uniform student, navy blazer, white shirt, red tie, grey trousers, brown backpack, holding a short sword",
+  "direction": "side view facing right (left by horizontal flip, to be verified)",
+  "silhouette_notes": "Small character, clear silhouette, readable at 64x64. Backpack bump on the back, tie stripe on chest, sword in front hand."
+ },
+ "cost_rule": "Free tier only. No payment or top-up. Account creation requires user approval.",
+ "experiment": "A",
+ "frame": {
+  "alpha": "coverage: interior opaque, boundary fractional pixels semi-transparent (alpha = coverage ratio)",
+  "anchor": {
+   "meaning": "foot contact point",
+   "x": 74,
+   "y": 115
+  },
+  "height": 128,
+  "note": "64x64에서 확대: 캐릭터 높이 약 104px 확보와 검 휘두름 x 스팬 142px 실측 근거 (3라운드)",
+  "scale": "integer scaling only, pixelated rendering",
+  "width": 160
+ },
+ "human_gate": "A person must approve the GIF: does it read as the same student walking and attacking? Numeric pass alone does not advance.",
+ "palette": {
+  "dithering": false,
+  "guide": [
+   "#1b1e2b",
+   "#2e3a5c",
+   "#4a5f8f",
+   "#f2f2f2",
+   "#c0392b",
+   "#7a4a2b",
+   "#a9743f",
+   "#f0c8a0",
+   "#3a3a42",
+   "#6b7280",
+   "#d9dee6",
+   "#8fd0ff",
+   "#ffd34d",
+   "#20242e"
+  ],
+  "max_colors": 256,
+  "shared_across_frames": true
+ },
+ "rig": {
+  "bones_px": {
+   "forearm": 16,
+   "neck": 7,
+   "shin": 20,
+   "spine": 30,
+   "thigh": 20,
+   "upper_arm": 17
+  },
+  "camera": {
+   "back": {
+    "azimuth_deg": -90,
+    "elevation_deg": 8
+   },
+   "diag": {
+    "azimuth_deg": 35,
+    "elevation_deg": 12
+   },
+   "front": {
+    "azimuth_deg": 90,
+    "elevation_deg": 8
+   },
+   "side": {
+    "azimuth_deg": 0,
+    "elevation_deg": 8
+   }
+  },
+  "note": "방향별 포즈는 동작 재생성이 아니라 카메라 회전으로 얻는다. 단 파츠 이미지는 방향별 세트가 필요",
+  "type": "3d-stickman"
+ },
+ "skin_candidates_round4": [
+  "cutout-a",
+  "cutout-b",
+  "voxel-side",
+  "voxel-diag"
+ ],
+ "skin_candidates_round5": [
+  "shape->image-model (blocked)"
+ ],
+ "status": "GENERATED_ROUND5_SHAPE_GENERATION_BLOCKED",
+ "style_reference_round7": "DNF actual screenshot: approx 4.5 heads, head 23%, slim limbs, weapon 0.85x height reference (canvas-limited), 1px outline, 5-tone painterly shading, muted palette",
+ "threshold_notes": {
+  "alpha_coverage": "4라운드 개정: 고해상도 렌더 축소 시 소수 픽셀(0.5개/0.3개)은 반투명 알파=커버리지로 처리. 내부 픽셀 불투명, 경계만 반투명 허용, 내부 반투명은 금지. 순서: 커버리지 축소 -> 팔레트 양자화(색상만, 알파 유지)",
+  "anchor_error_px": "걷기 발 들림+공격 웅크림으로 최하단 y가 의도적으로 변함. 접지 프레임 기준이 아니라 이탈 상한",
+  "attack_centroid": "런지로 무게중심이 의도적으로 이동(실측 stddev 9.1)",
+  "height_deviation": "웅크림/런지 자세 높이 변화 실측 8px",
+  "iou": "프레임 수 증가로 인접 IoU가 높아짐(걷기 실측 0.81~0.95). IoU는 동작 품질이 아니라 프레임 붕괴/중복 탐지용 sanity 지표"
+ },
+ "thresholds": {
+  "anchor_error_px": 9,
+  "attack_centroid_x_stddev_px_max": 10.0,
+  "attack_iou": [
+   0.45,
+   0.99
+  ],
+  "centroid_x_stddev_px": 1.5,
+  "height_deviation_px": 10,
+  "interior_semi_transparent_px_max": 0,
+  "isolated_blobs_per_frame": 0,
+  "max_colors": 256,
+  "walk_iou": [
+   0.78,
+   0.97
+  ],
+  "warn_anchor_error_px": 12,
+  "warn_attack_iou": [
+   0.38,
+   1.0
+  ],
+  "warn_centroid_x_stddev_px": 2.5,
+  "warn_colors": 32,
+  "warn_height_deviation_px": 14,
+  "warn_isolated_blobs_per_frame": 2,
+  "warn_walk_iou": [
+   0.7,
+   0.99
+  ]
+ }
+}

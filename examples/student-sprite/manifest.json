@@ -41,6 +41,15 @@
    "human_verdict": "PENDING — 사람 GIF 승인 전 VISUAL_APPROVED 금지",
    "id": "round7-dnf-measured",
    "notes": "실제 DNF 스크린샷 실측 재조정: 약 4.5등신, 머리 25%, 외곽선 1px, 5톤 명암, 48색. 6라운드 치비 해석은 레퍼런스 미확인 실수"
+  },
+  {
+   "checks": "round8/reports/checks-round8.json",
+   "checks_summary": "pass 6 / warn 2 / fail 5 / not_run 1 — IoU/중심/잘림 fail은 청크 간 드리프트와 생성 포즈 편차",
+   "cost": "free (included)",
+   "human_verdict": "PENDING — 사람 GIF 승인 전 VISUAL_APPROVED 금지",
+   "id": "round8-shape-gen",
+   "notes": "DNF 레퍼런스 학습(reference-analysis.md) 후 쉐이프 청크 8장 생성 변환. 성인 모험가/교복 스타일 의상 설정으로 거부 없이 생성. 기준 이미지 포함본은 포즈 복제 실패로 gen2/gen3 채택",
+   "tool": "Muse image generation (shape reference chunks)"
   }
  ],
  "experiment": "A",
