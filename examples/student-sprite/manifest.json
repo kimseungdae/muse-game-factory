@@ -118,5 +118,14 @@
   "status": "PENDING_HUMAN_APPROVAL"
  },
  "spec": "spec.json",
- "status": "DECIDED 2026-12-13 — 복셀 본선 확정, 쉐이프 생성 변환 포기. VISUAL_APPROVED는 사람 GIF 승인 대기"
+ "status": "DECIDED 2026-12-13 — 복셀 본선 확정, 쉐이프 생성 변환 포기. VISUAL_APPROVED는 사람 GIF 승인 대기",
+ "round9": {
+  "style": "blocky voxel (Minecraft/Roblox feel, original character; no asset copying)",
+  "voxel_px": 4.8,
+  "dnf_reference": "not used (user decision 2026-12-13: \"던파는 빼.. 그거 안쓸꺼야\")",
+  "checks_side": "pass 12 / warn 0 / fail 1 / not_run 1 (centroid_x_stddev_attack 10.59 > 10, 런지+블록 질량; 임계 재보정 제안)",
+  "checks_diag": "pass 13 / warn 0 / fail 0 / not_run 1",
+  "foot_sliding_cv": 0.117,
+  "visual_approved": false
+ }
 }

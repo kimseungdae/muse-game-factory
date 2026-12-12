@@ -1,0 +1,33 @@
+{
+ "voxel_px": 4.8,
+ "canvas": [
+  160,
+  128
+ ],
+ "anchor": [
+  74,
+  115
+ ],
+ "reference": "none (user: no DNF; blocky voxel feel only)",
+ "foot_sliding": {
+  "near": {
+   "contact_frames": 3,
+   "mean_dx_px_per_frame": -6.733,
+   "std_dx": 0.785,
+   "cv": 0.117
+  },
+  "far": {
+   "contact_frames": 3,
+   "mean_dx_px_per_frame": -6.733,
+   "std_dx": 0.785,
+   "cv": 0.117
+  },
+  "note": "접지 구간(발 높이<2px, 후진 중) 수평 속도 변동계수. 0에 가까울수록 일정=슬라이딩 적음"
+ },
+ "sword_blade_px": 28.799999999999997,
+ "head_px": [
+  24.0,
+  24.0
+ ],
+ "style": "blocky voxel (Minecraft/Roblox feel, original character)"
+}
