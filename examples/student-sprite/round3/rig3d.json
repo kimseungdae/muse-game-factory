@@ -1,0 +1,34 @@
+{
+ "camera": {
+  "side": {
+   "azimuth_deg": 0,
+   "elevation_deg": 8
+  }
+ },
+ "canvas": [
+  160,
+  128
+ ],
+ "anchor": [
+  74,
+  115
+ ],
+ "bones": {
+  "spine": 30,
+  "neck": 7,
+  "upper_arm": 17,
+  "forearm": 16,
+  "thigh": 20,
+  "shin": 20
+ },
+ "animations": {
+  "walk": {
+   "frames": 30,
+   "fps": 24
+  },
+  "attack": {
+   "frames": 18,
+   "fps": 24
+  }
+ }
+}
