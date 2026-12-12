@@ -17,40 +17,49 @@
    "checks": "reports/checks-muse-baseline.json",
    "checks_summary": "pass 9 / warn 3 / fail 0 / not_run 1",
    "cost": "free (included)",
+   "human_verdict": "REJECTED — \"이미지 잘리고 동작도 어설프고 퀄리티도 별로야\"",
    "id": "muse-baseline",
    "postprocess": "frames/ (14 frames 64x64, contact_sheet.png, walk.gif, attack.gif, walk_x4.gif, attack_x4.gif)",
    "prompt_summary": "Pixel art sprite sheet, solid magenta background, side-view school-uniform student with tie/backpack/sword, top row 8 walk frames, bottom row 6 sword slash frames, identical character, feet on same baseline",
    "sheet": "candidates/muse-baseline/media-generation-student-sprite-sheet-baseline-0-13c014e8-6d80-4481-aff4-acb539c5c3d8.png",
-   "tool": "Muse image generation",
-   "human_verdict": "REJECTED — \"이미지 잘리고 동작도 어설프고 퀄리티도 별로야\""
+   "tool": "Muse image generation"
   },
   {
-   "id": "muse-round2-c",
-   "tool": "Muse image generation (walk/attack separate sheets)",
-   "sheet": "round2/candidates/media-generation-student-walk-round2-c-*.png + media-generation-student-attack-round2-c-*.png",
-   "rejected_siblings": "round2 A: 걷기 자세 붕괴+그림자. round2 B: 걷기 7프레임, 공격 검/궤적이 셀 경계 초과(잘림)",
-   "prompt_summary": "chibi big head, thick outline, wide magenta margins, short sword, no slash arc/shadow, enumerated walk cycle and anticipation-swing-recovery attack poses",
-   "postprocess": "round2/frames/ (14 frames 64x64, contact_sheet.png, walk_x4.gif, attack_x4.gif); column-projection boundary extraction round2/extract_frames.py, per-frame height normalization",
    "checks": "round2/reports/checks-round2.json",
    "checks_summary": "pass 10 / warn 0 / fail 3 / not_run 1 — edge_clipping 0 pass; fail: centroid_x_stddev_attack, silhouette_iou_walk, silhouette_iou_attack (동적 자세라 임계값 보정 대상)",
-   "cost": "free (included)"
+   "cost": "free (included)",
+   "id": "muse-round2-c",
+   "postprocess": "round2/frames/ (14 frames 64x64, contact_sheet.png, walk_x4.gif, attack_x4.gif); column-projection boundary extraction round2/extract_frames.py, per-frame height normalization",
+   "prompt_summary": "chibi big head, thick outline, wide magenta margins, short sword, no slash arc/shadow, enumerated walk cycle and anticipation-swing-recovery attack poses",
+   "rejected_siblings": "round2 A: 걷기 자세 붕괴+그림자. round2 B: 걷기 7프레임, 공격 검/궤적이 셀 경계 초과(잘림)",
+   "sheet": "round2/candidates/media-generation-student-walk-round2-c-*.png + media-generation-student-attack-round2-c-*.png",
+   "tool": "Muse image generation (walk/attack separate sheets)"
   }
  ],
  "experiment": "A",
  "human_approval": "REJECTED round1 — 사용자 원문: \"이미지 잘리고 동작도 어설프고 퀄리티도 별로야\" (2026-12-13). round2 사람 승인 대기",
- "spec": "spec.json",
- "status": "GENERATED round2 — 사람 승인 대기",
  "round3": {
-  "method": "3d-stickman-rig + parts cutout (c adopted; a/b compared)",
-  "frames": {
-   "walk": 30,
-   "attack": 18
-  },
   "canvas": [
    160,
    128
   ],
   "checks": "pass 13 / warn 0 / fail 0 / not_run 1",
+  "frames": {
+   "attack": 18,
+   "walk": 30
+  },
+  "method": "3d-stickman-rig + parts cutout (c adopted; a/b compared)",
   "status": "PENDING_HUMAN_APPROVAL"
- }
+ },
+ "round5": {
+  "checks": "round5/reports/checks-round5-shape.json",
+  "checks_summary": "pass 13 / warn 0 / fail 0 / not_run 1 (shape frames)",
+  "generation": "BLOCKED — image tool refused walk 00-05 conversion once; no bypass retry. Needs human decision on reworded request.",
+  "human_verdict_round4": "REJECTED all — \"다 별로야.. 스틱맨 뼈대 구현에서 거기서 바로 블록 처리 말고 쉐이프 처리해\"",
+  "method": "3d-stickman rig -> smooth shape render (tools/rig/shape.py) -> image-model sprite conversion (BLOCKED)",
+  "shape": "round5/shape/ chunk sheets 8 (6 frames each), round5/frames/ 48 frames 160x128, shape_walk_x3.gif, shape_attack_x3.gif",
+  "status": "SHAPE DONE, GENERATION BLOCKED — 사람 결정 대기"
+ },
+ "spec": "spec.json",
+ "status": "GENERATED round5 shape — 생성 변환 BLOCKED, 사람 결정 대기"
 }

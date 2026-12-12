@@ -91,7 +91,10 @@
   "voxel-side",
   "voxel-diag"
  ],
- "status": "GENERATED_ROUND4_PENDING_HUMAN",
+ "skin_candidates_round5": [
+  "shape->image-model (blocked)"
+ ],
+ "status": "GENERATED_ROUND5_SHAPE_GENERATION_BLOCKED",
  "threshold_notes": {
   "alpha_coverage": "4라운드 개정: 고해상도 렌더 축소 시 소수 픽셀(0.5개/0.3개)은 반투명 알파=커버리지로 처리. 내부 픽셀 불투명, 경계만 반투명 허용, 내부 반투명은 금지. 순서: 커버리지 축소 -> 팔레트 양자화(색상만, 알파 유지)",
   "anchor_error_px": "걷기 발 들림+공격 웅크림으로 최하단 y가 의도적으로 변함. 접지 프레임 기준이 아니라 이탈 상한",
