@@ -3,7 +3,10 @@
 `docs/asset-routes.md` 비디오→스프라이트 경로의 결정적 변환 도구.
 
 검증 수준: 실제 실행 확인 (2026-12-13, 학생 걷기 1건 —
-`examples/student-sprite/video-route/report.md`).
+`examples/student-sprite/video-route/report.md`. 같은 날 회화
+디테일 캐릭터 걷기 30/뛰기·점프·공격 각 24프레임 생성 영상
+실증 후 복셀과 함께 본선 승격, 근거와 한계는
+`docs/asset-routes.md`).
 
 ## 사용법
 
@@ -29,6 +32,10 @@ python3 tools/video-sprite/video_to_sprite.py \
 - 수치검증은 `tools/verify/art_check.py`로 따로 돌린다.
 - 종료 코드: 0 통과 / 1 FAIL(빈 프레임) / 2 BLOCKED(입력·ffmpeg 없음).
 - 요구: Python 3 + Pillow + ffmpeg/ffprobe (시스템 도구, 설치는 승인 후).
+
+- GIF 미리보기는 disposal=2 + 투명 인덱스로 저장한다. disposal이
+  없으면 이전 프레임이 지워지지 않아 겹쳐 보이는 잔상이 생긴다
+  (2026-12-13 실증에서 발생·해소 확인).
 
 ## 실측에서 배운 것
 

@@ -186,6 +186,28 @@ def snap_interior_semi(frames: list[Image.Image]) -> list[Image.Image]:
         out_frames.append(out)
     return out_frames
 
+def save_gif(frames: list[Image.Image], path: Path, fps: int) -> None:
+    """투명 배경 GIF. disposal=2(프레임마다 지우고 그리기)를 강제한다.
+
+    disposal이 없으면 이전 프레임이 지워지지 않아 겹쳐 보이는 잔상이
+    생긴다 (2026-12-13 실증에서 실제 발생). 팔레트 모드로 바꿔
+    투명 인덱스(255)를 지정하는 방식은 tools/postprocess와 동일하다.
+    """
+    converted = []
+    for frame in frames:
+        p = frame.convert("RGB").quantize(colors=255, method=Image.MEDIANCUT,
+                                          dither=Image.NONE)
+        alpha = frame.getchannel("A")
+        mask = Image.new("L", frame.size)
+        mask.putdata([255 if a < 128 else 0 for a in alpha.getdata()])
+        p.paste(255, mask=mask)
+        p.info["transparency"] = 255
+        converted.append(p)
+    converted[0].save(path, save_all=True, append_images=converted[1:],
+                      duration=max(20, round(1000 / fps)), loop=0,
+                      transparency=255, disposal=2)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--input", required=True)
@@ -257,9 +279,7 @@ def main() -> int:
         sheet.save(out_dir / f"{args.name}_sheet.png")
         gif_frames = [f.resize((args.width * 3, args.height * 3),
                                Image.NEAREST) for f in final]
-        gif_frames[0].save(out_dir / f"{args.name}_x3.gif", save_all=True,
-                           append_images=gif_frames[1:],
-                           duration=round(1000 / args.fps), loop=0)
+        save_gif(gif_frames, out_dir / f"{args.name}_x3.gif", args.fps)
 
         fm = [frame_metrics(f) for f in final]
         seam_iou = silhouette_iou(fm[0]["mask"], fm[-1]["mask"])
