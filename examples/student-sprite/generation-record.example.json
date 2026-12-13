@@ -1,0 +1,43 @@
+{
+  "asset_id": "student-sprite",
+  "candidate_id": "voxel-round9",
+  "style_bible": {
+    "path": "examples/student-sprite/style-bible.md",
+    "version": 1,
+    "sha256": "cd467a3ad3d5325a412cdc0e0a7502d2c2ec7038c892b1ba88a288048cd16277"
+  },
+  "spec": {
+    "path": "examples/student-sprite/spec.json",
+    "sha256": "8495b783af2164f2db13a2719ec794c91f00e5e69c76038dfebcc829731dee2e"
+  },
+  "tool": "3D stickman rig + voxel block modeling + camera screenshot (tools/rig)",
+  "model": null,
+  "prompt": null,
+  "prompt_note": "복셀 본선은 생성 프롬프트가 아니라 바이블 수치(팔레트/비율/면별 명암)를 모델링 파라미터로 사용한다. 보조 생성 시에는 바이블 핵심 절을 포함한 프롬프트 전문을 여기에 남긴다.",
+  "negative_prompt": null,
+  "references": [
+    {
+      "path": "examples/student-sprite/round9/README.md",
+      "role": "proportion+style",
+      "sha256": "f63cc3c4e5f53b339e8f509c85a82751fe807c006a1efd4ee74ec5cc0644822c"
+    }
+  ],
+  "seed": null,
+  "params": {
+    "voxel_px": 4.8,
+    "walk_frames": 30,
+    "attack_frames": 18,
+    "directions": [
+      "side",
+      "diag18",
+      "front",
+      "back"
+    ]
+  },
+  "cost": "free (local tools)",
+  "outputs": [
+    "examples/student-sprite/round9/ (frames/GIF, 바이너리는 로컬 보관)"
+  ],
+  "selected": true,
+  "notes": "본선 확정(2026-12-13). VISUAL_APPROVED 승격은 사람 GIF 승인 대기. checks: side pass 12/warn 0/fail 1, diag pass 13."
+}

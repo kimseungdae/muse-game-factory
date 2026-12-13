@@ -9,7 +9,7 @@ description: 기준선 승격 단계. muse-game-factory 파이프라인의 한 �
 상세 절차는 `playbook/`과 `docs/`를 참조하세요.
 
 - **입력 카드**: 승인 캡처·에셋, 사람 결정 ② 기록
-- **산출 카드**: baselines/ 갱신, 매니페스트 VISUAL_APPROVED
+- **산출 카드**: (매니페스트 사본 동결 포함) baselines/ 갱신, 매니페스트 VISUAL_APPROVED
 - **완료 기준**: 승인한 동일물만 승격
 - **멈춤 조건**: 자동 갱신 금지, 승인 기록 없으면 멈춤
 

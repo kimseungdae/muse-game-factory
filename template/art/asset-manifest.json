@@ -1,0 +1,37 @@
+{
+  "assets": [
+    {
+      "approval": {
+        "quote": null,
+        "status": "PENDING"
+      },
+      "asset_id": "TODO-asset-id",
+      "checks": {
+        "path": null,
+        "status": "NOT_RUN"
+      },
+      "files": [],
+      "generation_record": null,
+      "integrated": {
+        "build_id": null,
+        "copies": [],
+        "in_build": false
+      },
+      "spec": {
+        "path": "spec/TODO.json",
+        "sha256": "TODO"
+      },
+      "status": "PLANNED",
+      "style_bible_sha256": "TODO",
+      "style_bible_version": 1,
+      "version": 1
+    }
+  ],
+  "project": "TODO",
+  "schema_version": 1,
+  "style_bible": {
+    "path": "spec/style-bible.md",
+    "sha256": "TODO",
+    "version": 1
+  }
+}

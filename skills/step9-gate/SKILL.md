@@ -8,9 +8,9 @@ description: 실측 게이트 단계. muse-game-factory 파이프라인의 한 �
 공통 규칙은 레포 루트 `AGENTS.md`를 따릅니다.
 상세 절차는 `playbook/`과 `docs/`를 참조하세요.
 
-- **입력 카드**: 결정적 캡처, 기준선
+- **입력 카드**: 결정적 캡처, 기준선, 에셋 매니페스트 검사 결과(asset_manifest_check --release)
 - **산출 카드**: 게이트 카드(항목별 PASS/FAIL/NOT_RUN)
-- **완료 기준**: 전 항목 판정, NOT_RUN 분리 기재
+- **완료 기준**: 전 항목 판정, NOT_RUN 분리 기재, STALE/미승인 에셋 릴리스 포함 없음
 - **멈춤 조건**: 건너뛴 항목을 통과로 기록 금지
 
 ## 규율

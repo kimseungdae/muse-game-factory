@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "project": "student-sprite-example",
+  "style_bible": {
+    "path": "examples/student-sprite/style-bible.md",
+    "version": 1,
+    "sha256": "cd467a3ad3d5325a412cdc0e0a7502d2c2ec7038c892b1ba88a288048cd16277"
+  },
+  "assets": [
+    {
+      "asset_id": "student-sprite",
+      "version": 1,
+      "status": "VERIFIED",
+      "spec": {
+        "path": "examples/student-sprite/spec.json",
+        "sha256": "8495b783af2164f2db13a2719ec794c91f00e5e69c76038dfebcc829731dee2e"
+      },
+      "style_bible_version": 1,
+      "style_bible_sha256": "cd467a3ad3d5325a412cdc0e0a7502d2c2ec7038c892b1ba88a288048cd16277",
+      "generation_record": "examples/student-sprite/generation-record.example.json",
+      "files": [],
+      "files_note": "프레임/GIF 바이너리는 로컬 보관이라 예시 매니페스트에서는 해시 추적 제외. 실제 프로젝트에서는 승인본 파일마다 sha256을 기록한다.",
+      "checks": {
+        "path": "examples/student-sprite/round9/README.md",
+        "status": "side pass12/fail1, diag pass13 (manifest.json round9 참조)"
+      },
+      "approval": {
+        "status": "PENDING",
+        "quote": null
+      },
+      "integrated": {
+        "in_build": false,
+        "build_id": null,
+        "copies": []
+      }
+    }
+  ]
+}

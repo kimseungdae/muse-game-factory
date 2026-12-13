@@ -1,0 +1,69 @@
+{
+  "direction": "TODO: 한 줄 방향",
+  "forbidden": [
+    "TODO"
+  ],
+  "outline": {
+    "color": "TODO",
+    "inner_lines": "TODO",
+    "width_px": null
+  },
+  "palette": {
+    "colors": [
+      {
+        "hex": "#000000",
+        "role": "primary",
+        "use": "TODO"
+      },
+      {
+        "hex": "#000000",
+        "role": "secondary",
+        "use": "TODO"
+      },
+      {
+        "hex": "#000000",
+        "role": "accent",
+        "use": "TODO"
+      },
+      {
+        "hex": "#000000",
+        "role": "background",
+        "use": "TODO"
+      }
+    ],
+    "lightness_range": null,
+    "max_colors": null,
+    "saturation_range": null
+  },
+  "project": "TODO",
+  "proportions": {
+    "head_percent": null,
+    "heads": null,
+    "limb_width": "TODO",
+    "weapon_height_percent": null
+  },
+  "references": [
+    {
+      "measured": "TODO: 실측 수치",
+      "path": "TODO",
+      "role": "proportion|palette|mood"
+    }
+  ],
+  "shading": {
+    "light_direction": "TODO",
+    "rim_light": "TODO",
+    "tones": null
+  },
+  "silhouette": {
+    "min_display_px": null,
+    "must_read": [
+      "TODO"
+    ]
+  },
+  "ui": {
+    "font": "TODO",
+    "icons": "TODO",
+    "panel": "TODO"
+  },
+  "version": 1
+}

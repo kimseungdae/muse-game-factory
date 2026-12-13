@@ -1,6 +1,15 @@
 # verify — 수치검증
 
 art-check로 측정하고 checks 카드를 냅니다. (ui-check는 미구현)
+asset_manifest_check.py는 스타일 바이블 고정 입력과 에셋
+매니페스트 STALE(옛 바이블/해시 불일치/낡은 복사본/생성 기록 없음)을
+검사합니다. 검증 수준: 실제 실행 확인 (자체 테스트
+`tests/test_asset_manifest_check.py`, 학생 스프라이트 예시 매니페스트).
+
+```bash
+python3 tools/verify/asset_manifest_check.py \
+  --manifest assets/asset-manifest.json --root . [--release]
+```
 검증 수준: 실제 실행 확인 (합성 스프라이트 자체 테스트, `tests/test_art_tools.py`)
 
 ## 사용법
